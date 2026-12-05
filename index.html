@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Elements</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2304040b%27/%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2712%27 ry=%274.5%27 fill=%27none%27 stroke=%27%237fd6ff%27 stroke-width=%271.4%27 transform=%27rotate(30 16 16)%27/%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2712%27 ry=%274.5%27 fill=%27none%27 stroke=%27%23b48cff%27 stroke-width=%271.4%27 transform=%27rotate(-30 16 16)%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%273%27 fill=%27%23ffc46b%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  the series' night instrument (The Unfolding, Quantum Verse, Higher Dimensions): hushed, exact, a little cosmic
+   IDEA   a periodic table recoloured as a map of cosmic forges, with an atom you can watch assemble
+   PICTURE the full table with a large element card in its own gap, then a live atom: nucleons, shells, quantum fog
+   COLOUR void #04040b, warm ink, one colour per forge (Big Bang blue, neutron-star violet, supernova gold)
+   TYPE   Cormorant Garamond italic for names, IBM Plex Mono for numbers, IBM Plex Sans to read
+   LAYOUT title + lenses on one line, table full width, instrument strip pinned at the bottom; phone: table scrolls sideways */
+:root{color-scheme:dark;--void:#04040b;--ink:#ece8df;--dim:#9a97a9;--line:rgba(236,232,223,.16);--gold:#ffc46b;
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--void);color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:130px;
+  background-image:radial-gradient(ellipse 900px 500px at 85% -10%,rgba(180,140,255,.10),transparent 70%),radial-gradient(ellipse 700px 400px at -5% 30%,rgba(127,214,255,.07),transparent 70%)}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-style:italic;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:24px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.top p{margin:6px 0 0;color:var(--dim);max-width:62ch}
+.lens{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 13px var(--mono);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:3px;padding:0 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,input:focus-visible,.cell:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:rgba(255,196,107,.08)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{container-type:inline-size;min-width:660px;display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
+.cell{position:relative;aspect-ratio:1/1.02;border:1px solid color-mix(in srgb,var(--k) 60%,transparent);background:color-mix(in srgb,var(--k) 15%,#07070f);border-radius:3px;color:var(--ink);padding:0;min-height:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .3s,transform .2s}
+.cell:hover{transform:translateY(-1px);border-color:var(--k)}
+.cell.made{border-style:dashed;background:color-mix(in srgb,var(--k) 6%,#07070f)}
+.cell .z{position:absolute;top:2px;left:4px;font:400 max(8px,.75cqw) var(--mono);color:var(--dim)}
+.cell .s{font:600 max(13px,2.1cqw)/1 var(--display);font-style:normal}
+.cell .nm{font:400 .62cqw var(--sans);color:var(--dim);margin-top:.3cqw;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+.cell.fact::before{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:var(--ink);box-shadow:0 0 6px var(--ink)}
+.cell .st{position:absolute;left:0;right:0;bottom:0;height:3px;display:none}
+.tbl.origin .cell .st{display:block}
+.cell.on{outline:2px solid var(--ink);outline-offset:1px;z-index:2}
+.cell.dim{opacity:.18}
+.ph{display:flex;align-items:center;justify-content:center;font:400 max(8px,.7cqw) var(--mono);color:var(--dim);border:1px dotted var(--line);border-radius:3px}
+.gap{grid-column:1/-1;height:1.4cqw}
+.flab{grid-column:1/3;display:flex;align-items:center;justify-content:flex-end;padding-right:.6cqw;font:400 max(9px,.75cqw) var(--mono);color:var(--dim)}
+@container (max-width:980px){.cell .nm{display:none}}
+.inset{grid-column:3/13;grid-row:1/4;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6cqw;padding:.4cqw 1.2cqw 0;align-items:start}
+.big{width:11cqw;aspect-ratio:1/1.12;border:1px solid var(--k);background:color-mix(in srgb,var(--k) 18%,#07070f);border-radius:4px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px color-mix(in srgb,var(--k) 25%,transparent)}
+.big b{position:absolute;top:.5cqw;left:.7cqw;font:500 1.1cqw var(--mono)}
+.big i{position:absolute;top:.5cqw;right:.7cqw;font:400 .9cqw var(--mono);font-style:normal;color:var(--dim)}
+.big span{font:600 5.4cqw/1 var(--display)}
+.big small{font:400 .95cqw var(--mono);color:var(--dim);margin-top:.4cqw}
+.inset h2{font-size:max(22px,3cqw)}
+.inset .tags{display:flex;flex-wrap:wrap;gap:4px 10px;margin:.5cqw 0;font:400 max(11px,.85cqw) var(--mono);color:var(--dim)}
+.inset p{margin:0;font-size:clamp(12px,1.05cqw,15px);line-height:1.5;color:#d6d2c9;max-width:68ch}
+.pause{display:inline-block;font:500 max(10px,.8cqw) var(--mono);color:var(--void);background:var(--ink);border-radius:2px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+@container (max-width:760px){.inset p{display:none}}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--k);margin-right:6px;vertical-align:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:14px}
+.legend button{min-height:36px;font-size:12px;padding:0 10px;color:var(--dim)}
+.legend button[aria-pressed=true]{color:var(--ink)}
+.legend em{font-style:normal;color:var(--dim);margin-left:6px}
+.note{color:var(--dim);font-size:13px;margin:10px 0 0}
+.detail{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.fig{position:relative;min-height:460px;border:1px solid var(--line);border-radius:4px;background:radial-gradient(circle at 50% 50%,rgba(127,214,255,.06),transparent 65%)}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.figwrap{position:sticky;top:16px}
+.cap{font-size:13px;color:var(--dim);margin:10px 0 0}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.kv div{border:1px solid var(--line);border-radius:3px;padding:10px 12px}
+.kv b{display:block;font:500 clamp(22px,2.4vw,30px)/1.1 var(--mono)}
+.kv span{font-size:12px;color:var(--dim)}
+.shells{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}
+.shells span{font:500 13px var(--mono);border:1px solid rgba(127,214,255,.45);color:#bfeaff;border-radius:2px;padding:2px 8px}
+.cfg{font:400 14px var(--mono);color:#d6d2c9;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 18px;margin:18px 0;font-size:14px}
+dt{color:var(--dim)}
+dd{margin:0;font-family:var(--mono);font-size:13.5px}
+.sub{font:500 13px var(--sans);color:var(--gold);margin:22px 0 6px}
+.forge p{margin:0 0 10px;color:#d6d2c9}
+.forge p b{font-weight:500;color:var(--ink)}
+.fcard{border:1px solid var(--ink);border-radius:4px;padding:16px 18px;margin-top:18px;background:rgba(236,232,223,.04)}
+.fcard h3{margin-bottom:6px}
+.fcard p{margin:0;color:#e2ded5}
+.rail{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.rail button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;text-align:left;padding:8px 12px;min-height:52px}
+.rail b{font:600 22px var(--display)}
+.rail span{font:400 12px var(--sans);color:var(--dim);max-width:16ch;line-height:1.3}
+.forges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.forges article{border:1px solid color-mix(in srgb,var(--k) 50%,transparent);border-top:3px solid var(--k);border-radius:3px;padding:14px;background:color-mix(in srgb,var(--k) 5%,transparent)}
+.forges h3{font-size:22px}
+.forges p{font-size:13.5px;color:#cfcbc2;margin:6px 0 10px}
+.forges .syms{display:flex;flex-wrap:wrap;gap:3px}
+.forges .syms button{min-height:30px;min-width:34px;padding:0 6px;font-size:12px}
+.forges .n{font:400 12px var(--mono);color:var(--dim)}
+.src{font-size:12.5px;color:var(--dim)}
+.src a{color:var(--dim)}
+.src a:hover{color:var(--gold)}
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:40px max(4vw,16px) 14px;background:linear-gradient(to top,rgba(4,4,11,.97) 0%,rgba(4,4,11,.92) 55%,rgba(4,4,11,0))}
+.hud .wrap{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.hud .btns{display:flex;gap:6px}
+.hud .btns button{min-width:44px;padding:0 12px}
+#playBtn{min-width:96px}
+.now{font:500 14px var(--mono);white-space:nowrap;min-width:15ch}
+.now em{font-style:normal;color:var(--dim);font-weight:400}
+.track{flex:1 1 300px;position:relative;padding-bottom:16px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#7fd6ff,#ffc46b 22%,#ff6f6f 26%,#9be38a 50%,#b48cff 70%,#ece8df 80%)}
+input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,#7fd6ff,#ffc46b 22%,#ff6f6f 26%,#9be38a 50%,#b48cff 70%,#ece8df 80%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ink);margin-top:-9px;box-shadow:0 0 16px rgba(236,232,223,.7)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--ink);box-shadow:0 0 16px rgba(236,232,223,.7)}
+.ticks{position:absolute;left:10px;right:10px;bottom:0;height:14px;font:400 11px var(--mono);color:var(--dim)}
+.ticks i{position:absolute;transform:translateX(-50%);font-style:normal;cursor:pointer}
+.ticks i:hover{color:var(--gold)}
+.hud.paused .now{color:var(--gold)}
+@media(max-width:900px){.detail{grid-template-columns:1fr}.figwrap{position:static}.fig{min-height:360px}.forges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.forges{grid-template-columns:1fr}.now{min-width:0;flex:1}.track{flex-basis:100%}.hud{padding-top:24px}body{padding-bottom:170px}.top{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.cell{transition:none}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+  <div class="wrap top">
+    <div>
+      <h1>The Elements, and the fires that made them</h1>
+      <p>All 118, from hydrogen to oganesson: what each atom is built from, how it behaves, and which cosmic forge made it. Press play to walk the table; the walk pauses on the strangest ones.</p>
+    </div>
+    <div class="lens" id="lensBar" role="group" aria-label="Colour the table by">
+      <button data-lens="origin" aria-pressed="true">Cosmic origin</button>
+      <button data-lens="cat" aria-pressed="false">Family</button>
+      <button data-lens="phase" aria-pressed="false">State</button>
+      <button data-lens="year" aria-pressed="false">Discovered</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" style="padding-top:12px">
+  <div class="wrap">
+    <div class="scroll"><div class="tbl origin" id="tbl"></div></div>
+    <div class="legend" id="legend"></div>
+    <p class="note" id="legendNote"></p>
+  </div>
+</section>
+
+<section class="band" id="detailBand">
+  <div class="wrap detail">
+    <div class="figwrap">
+      <div class="fig"><canvas id="atomCv" aria-label="The selected atom: nucleus of protons and neutrons, with electrons on their shells"></canvas></div>
+      <p class="cap">Protons glow warm, neutrons pale. Electrons ride their shells through a fog showing where quantum mechanics says they are likely to be. Not to scale: a real nucleus is about one hundred-thousandth of the atom's width.</p>
+    </div>
+    <div>
+      <h2 id="dName">Hydrogen</h2>
+      <div class="kv" id="kv"></div>
+      <div class="sub">Electron shells</div>
+      <div class="shells" id="shells"></div>
+      <div class="cfg" id="cfg"></div>
+      <div class="sub">Characteristics</div>
+      <dl id="dl"></dl>
+      <div class="sub">How it was formed</div>
+      <div class="forge" id="forge"></div>
+      <div id="factBox"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>The rarest and the strangest</h2>
+    <p class="note" style="margin-bottom:14px">The walk stops at each of these. Tap one to jump.</p>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Eight forges</h2>
+    <p class="note">Each element sorted by its main source in the Solar System. Most have more than one; the detail panel lists the rest.</p>
+    <div class="forges" id="forges"></div>
+    <p class="src" style="margin-top:22px">Origins simplified from Jennifer Johnson's nucleosynthesis periodic table (<a href="https://www.science.org/doi/10.1126/science.aau9540">Science, 2019</a>; <a href="https://blog.sdss.org/2017/01/09/origin-of-the-elements-in-the-solar-system/">SDSS chart</a>) and are model-dependent. Properties after <a href="https://iupac.org/what-we-do/periodic-table-of-elements/">IUPAC</a> and standard references; half-lives for the longest-lived isotope (<a href="https://www.nndc.bnl.gov/nudat3/">NuDat</a>), rounded. Values from einsteinium onward are estimates; most superheavy properties have never been measured.</p>
+  </div>
+</section>
+</main>
+
+<div class="hud" id="hud">
+  <div class="wrap">
+    <div class="btns">
+      <button id="playBtn" aria-pressed="false">Play</button>
+      <button id="prevBtn" aria-label="Previous element">‹</button>
+      <button id="nextBtn" aria-label="Next element">›</button>
+    </div>
+    <div class="now" id="nowLbl">1 H <em>Hydrogen</em></div>
+    <div class="track">
+      <input type="range" id="zRange" min="1" max="118" value="1" aria-label="Atomic number">
+      <div class="ticks" id="ticks"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const RAW=`H|Hydrogen|1.008|1|n|g|0.0899|-259.1|-252.9|2.20|1766|B|
+He|Helium|4.0026|4|g|g|0.1786|-272.2|-268.9||1868|B|
+Li|Lithium|6.94|7|a|s|0.534|180.5|1342|0.98|1817|LCB|
+Be|Beryllium|9.0122|9|e|s|1.85|1287|2470|1.57|1798|C|
+B|Boron|10.81|11|m|s|2.34|2076|3927|2.04|1808|C|
+C|Carbon|12.011|12|n|s|2.27||3642s|2.55|0|LM|
+N|Nitrogen|14.007|14|n|g|1.251|-210.0|-195.8|3.04|1772|LM|
+O|Oxygen|15.999|16|n|g|1.429|-218.8|-183.0|3.44|1774|M|
+F|Fluorine|18.998|19|n|g|1.696|-219.7|-188.1|3.98|1886|ML|
+Ne|Neon|20.180|20|g|g|0.900|-248.6|-246.0||1898|M|
+Na|Sodium|22.990|23|a|s|0.971|97.8|883|0.93|1807|M|
+Mg|Magnesium|24.305|24|e|s|1.738|650|1090|1.31|1755|M|
+Al|Aluminium|26.982|27|p|s|2.70|660.3|2470|1.61|1825|M|
+Si|Silicon|28.085|28|m|s|2.329|1414|3265|1.90|1824|MW|
+P|Phosphorus|30.974|31|n|s|1.82|44.2|280.5|2.19|1669|M|
+S|Sulfur|32.06|32|n|s|2.07|115.2|444.6|2.58|0|MW|
+Cl|Chlorine|35.45|35|n|g|3.214|-101.5|-34.0|3.16|1774|M|
+Ar|Argon|39.95|40|g|g|1.784|-189.3|-185.8||1894|MW|
+K|Potassium|39.098|39|a|s|0.862|63.5|759|0.82|1807|M|
+Ca|Calcium|40.078|40|e|s|1.55|842|1484|1.00|1808|MW|
+Sc|Scandium|44.956|45|t|s|2.985|1541|2836|1.36|1879|M|
+Ti|Titanium|47.867|48|t|s|4.506|1668|3287|1.54|1791|MW|
+V|Vanadium|50.942|51|t|s|6.0|1910|3407|1.63|1801|WM|
+Cr|Chromium|51.996|52|t|s|7.19|1907|2671|1.66|1797|WM|
+Mn|Manganese|54.938|55|t|s|7.21|1246|2061|1.55|1774|WM|
+Fe|Iron|55.845|56|t|s|7.874|1538|2862|1.83|0|WM|
+Co|Cobalt|58.933|59|t|s|8.90|1495|2927|1.88|1735|MW|
+Ni|Nickel|58.693|58|t|s|8.908|1455|2913|1.91|1751|WM|
+Cu|Copper|63.546|63|t|s|8.96|1084.6|2562|1.90|0|M|
+Zn|Zinc|65.38|64|t|s|7.14|419.5|907|1.65|1746|M|
+Ga|Gallium|69.723|69|p|s|5.91|29.8|2400|1.81|1875|ML|
+Ge|Germanium|72.630|74|m|s|5.323|938.3|2833|2.01|1886|ML|
+As|Arsenic|74.922|75|m|s|5.727||614s|2.18|1250|M|
+Se|Selenium|78.971|80|n|s|4.81|221|685|2.55|1817|M|
+Br|Bromine|79.904|79|n|l|3.103|-7.2|58.8|2.96|1826|M|
+Kr|Krypton|83.798|84|g|g|3.749|-157.4|-153.4|3.00|1898|ML|
+Rb|Rubidium|85.468|85|a|s|1.532|39.3|688|0.82|1861|ML|
+Sr|Strontium|87.62|88|e|s|2.64|777|1377|0.95|1790|LM|
+Y|Yttrium|88.906|89|t|s|4.472|1526|3345|1.22|1794|L|
+Zr|Zirconium|91.224|90|t|s|6.52|1855|4409|1.33|1789|L|
+Nb|Niobium|92.906|93|t|s|8.57|2477|4744|1.6|1801|L|
+Mo|Molybdenum|95.95|98|t|s|10.28|2623|4639|2.16|1778|LN|
+Tc|Technetium|98|98|t|s|11|2157|4265|1.9|1937|R|4.2 million years
+Ru|Ruthenium|101.07|102|t|s|12.45|2334|4150|2.2|1844|NL|
+Rh|Rhodium|102.91|103|t|s|12.41|1964|3695|2.28|1804|NL|
+Pd|Palladium|106.42|106|t|s|12.02|1554.9|2963|2.20|1802|LN|
+Ag|Silver|107.87|107|t|s|10.49|961.8|2162|1.93|0|NL|
+Cd|Cadmium|112.41|114|t|s|8.65|321.1|767|1.69|1817|LN|
+In|Indium|114.82|115|p|s|7.31|156.6|2072|1.78|1863|LN|
+Sn|Tin|118.71|120|p|s|7.287|231.9|2602|1.96|0|LN|
+Sb|Antimony|121.76|121|m|s|6.685|630.6|1587|2.05|0|NL|
+Te|Tellurium|127.60|130|m|s|6.232|449.5|988|2.1|1782|N|
+I|Iodine|126.90|127|n|s|4.93|113.7|184.3|2.66|1811|N|
+Xe|Xenon|131.29|132|g|g|5.894|-111.8|-108.1|2.6|1898|NL|
+Cs|Caesium|132.91|133|a|s|1.93|28.5|671|0.79|1860|NL|
+Ba|Barium|137.33|138|e|s|3.51|727|1845|0.89|1808|L|
+La|Lanthanum|138.91|139|l|s|6.162|920|3464|1.10|1839|LN|
+Ce|Cerium|140.12|140|l|s|6.77|795|3443|1.12|1803|L|
+Pr|Praseodymium|140.91|141|l|s|6.77|935|3520|1.13|1885|LN|
+Nd|Neodymium|144.24|142|l|s|7.01|1024|3074|1.14|1885|LN|
+Pm|Promethium|145|145|l|s|7.26|1042|3000|1.13|1945|R|17.7 years
+Sm|Samarium|150.36|152|l|s|7.52|1072|1794|1.17|1879|NL|
+Eu|Europium|151.96|153|l|s|5.244|826|1529|1.2|1901|N|
+Gd|Gadolinium|157.25|158|l|s|7.90|1312|3273|1.20|1880|N|
+Tb|Terbium|158.93|159|l|s|8.23|1356|3230|1.2|1843|N|
+Dy|Dysprosium|162.50|164|l|s|8.54|1407|2567|1.22|1886|N|
+Ho|Holmium|164.93|165|l|s|8.79|1461|2720|1.23|1878|N|
+Er|Erbium|167.26|166|l|s|9.066|1529|2868|1.24|1843|N|
+Tm|Thulium|168.93|169|l|s|9.32|1545|1950|1.25|1879|N|
+Yb|Ytterbium|173.05|174|l|s|6.90|824|1196|1.1|1878|NL|
+Lu|Lutetium|174.97|175|l|s|9.841|1652|3402|1.27|1907|N|
+Hf|Hafnium|178.49|180|t|s|13.31|2233|4603|1.3|1923|LN|
+Ta|Tantalum|180.95|181|t|s|16.69|3017|5458|1.5|1802|NL|
+W|Tungsten|183.84|184|t|s|19.25|3422|5555|2.36|1783|LN|
+Re|Rhenium|186.21|187|t|s|21.02|3186|5596|1.9|1925|N|
+Os|Osmium|190.23|192|t|s|22.59|3033|5012|2.2|1803|N|
+Ir|Iridium|192.22|193|t|s|22.56|2446|4428|2.20|1803|N|
+Pt|Platinum|195.08|195|t|s|21.45|1768.3|3825|2.28|1735|N|
+Au|Gold|196.97|197|t|s|19.3|1064.2|2856|2.54|0|N|
+Hg|Mercury|200.59|202|t|l|13.534|-38.8|356.7|2.00|0|LN|
+Tl|Thallium|204.38|205|p|s|11.85|304|1473|1.62|1861|L|
+Pb|Lead|207.2|208|p|s|11.34|327.5|1749|1.87|0|L|
+Bi|Bismuth|208.98|209|p|s|9.78|271.4|1564|2.02|1753|LN|2×10¹⁹ years
+Po|Polonium|209|209|p|s|9.196|254|962|2.0|1898|R|124 years
+At|Astatine|210|210|m|s||302||2.2|1940|R|8.1 hours
+Rn|Radon|222|222|g|g|9.73|-71|-61.7|2.2|1899|R|3.8 days
+Fr|Francium|223|223|a|s||27||0.79|1939|R|22 minutes
+Ra|Radium|226|226|e|s|5.5|700|1737|0.9|1898|R|1,600 years
+Ac|Actinium|227|227|c|s|10.07|1050|3200|1.1|1899|R|21.8 years
+Th|Thorium|232.04|232|c|s|11.72|1750|4788|1.3|1829|N|14 billion years
+Pa|Protactinium|231.04|231|c|s|15.37|1568|4027|1.5|1913|R|32,760 years
+U|Uranium|238.03|238|c|s|19.1|1132.2|4131|1.38|1789|N|4.5 billion years
+Np|Neptunium|237|237|c|s|20.45|639|4000|1.36|1940|H|2.1 million years
+Pu|Plutonium|244|244|c|s|19.82|639.4|3228|1.28|1940|H|80 million years
+Am|Americium|243|243|c|s|12|1176|2607|1.13|1944|H|7,370 years
+Cm|Curium|247|247|c|s|13.51|1340|3110|1.28|1944|H|15.6 million years
+Bk|Berkelium|247|247|c|s|14.78|986|2627|1.3|1949|H|1,380 years
+Cf|Californium|251|251|c|s|15.1|900|1470|1.3|1950|H|898 years
+Es|Einsteinium|252|252|c|s|8.84|860||1.3|1952|H|472 days
+Fm|Fermium|257|257|c|s||1527||1.3|1952|H|100 days
+Md|Mendelevium|258|258|c|s||827||1.3|1955|H|51 days
+No|Nobelium|259|259|c|s||827||1.3|1966|H|58 minutes
+Lr|Lawrencium|266|266|c|s||1627||1.3|1961|H|11 hours
+Rf|Rutherfordium|267|267|t|u|||||1969|H|1.3 hours
+Db|Dubnium|268|268|t|u|||||1970|H|16 hours
+Sg|Seaborgium|269|269|t|u|||||1974|H|14 minutes
+Bh|Bohrium|270|270|t|u|||||1981|H|1 minute
+Hs|Hassium|269|269|t|u|||||1984|H|16 seconds
+Mt|Meitnerium|278|278|u|u|||||1982|H|4.5 seconds
+Ds|Darmstadtium|281|281|u|u|||||1994|H|14 seconds
+Rg|Roentgenium|282|282|u|u|||||1994|H|100 seconds
+Cn|Copernicium|285|285|t|u|||||1996|H|30 seconds
+Nh|Nihonium|286|286|u|u|||||2004|H|10 seconds
+Fl|Flerovium|289|289|u|u|||||1999|H|2 seconds
+Mc|Moscovium|290|290|u|u|||||2003|H|0.8 seconds
+Lv|Livermorium|293|293|u|u|||||2000|H|60 milliseconds
+Ts|Tennessine|294|294|u|u|||||2010|H|50 milliseconds
+Og|Oganesson|294|294|u|u|||||2002|H|0.7 milliseconds`;
+
+const EL=RAW.split('\n').map((l,i)=>{const f=l.split('|');return{z:i+1,sym:f[0],name:f[1],mass:f[2],A:+f[3],cat:f[4],ph:f[5],den:f[6],mp:f[7],bp:f[8],en:f[9],yr:+f[10],org:f[11].split(''),hl:f[12]||''}});
+
+const ORG={
+ B:{n:'The Big Bang',c:'#7fd6ff',t:'Forged in the first twenty minutes after the Big Bang, when the whole universe was a fusion reactor cooling too fast to build anything heavier than helium and a trace of lithium.'},
+ C:{n:'Cosmic-ray collisions',c:'#e07bd0',t:'Chipped off heavier atoms. Cosmic rays, protons moving near light speed, smash carbon, nitrogen and oxygen in interstellar gas and knock off these light fragments (spallation). Stars destroy these nuclei rather than make them.'},
+ L:{n:'Dying low-mass stars',c:'#9be38a',t:'Built slowly inside ageing red giants (the asymptotic giant branch). Neutrons trickle in one at a time over thousands of years, the s-process, and each new nucleus usually decays before the next neutron arrives. Stellar winds then blow the products into space.'},
+ M:{n:'Exploding massive stars',c:'#ffc46b',t:'Fused in the core and shells of stars more than about eight times the Sun’s mass, layer on layer (carbon, neon, oxygen, silicon burning), then thrown out and partly remade in the core-collapse supernova.'},
+ W:{n:'Exploding white dwarfs',c:'#ff6f6f',t:'Made in Type Ia supernovae. A white dwarf fed past about 1.4 solar masses ignites its carbon all at once and burns much of itself to nickel-56, which decays through cobalt-56 to iron.'},
+ N:{n:'Merging neutron stars',c:'#b48cff',t:'Made by the r-process: a flood of free neutrons so dense that nuclei swallow dozens before they can decay. Neutron-star mergers do it, as the 2017 kilonova GW170817 showed in its spectrum; rare kinds of supernova may help.'},
+ R:{n:'Radioactive decay',c:'#8f8c9c',t:'No stable isotope. On Earth it exists only fleetingly, as a link in the decay chains of uranium and thorium or from natural fission: constantly made, constantly destroyed.'},
+ H:{n:'Human-made',c:'#d9d4c7',t:'Made by people, in nuclear reactors, in the debris of bomb tests, or in particle accelerators that fuse lighter nuclei, often a few atoms at a time.'}
+};
+const CAT={a:['Alkali metal','#ff6f6f'],e:['Alkaline earth metal','#ffa45c'],t:['Transition metal','#ffc46b'],p:['Post-transition metal','#9be38a'],m:['Metalloid','#5fd6b6'],n:['Reactive nonmetal','#7fd6ff'],g:['Noble gas','#b48cff'],l:['Lanthanide','#e07bd0'],c:['Actinide','#ff7fa8'],u:['Unknown chemistry','#8f8c9c']};
+const PH={s:['Solid','#c9c5d3'],l:['Liquid','#7fd6ff'],g:['Gas','#ffc46b'],u:['Unknown','#5f5c70']};
+const YR=[['Known since antiquity',y=>y===0,'#ffc46b'],['Before 1800',y=>y>0&&y<1800,'#ff9f6b'],['1800 to 1899',y=>y>=1800&&y<1900,'#e07bd0'],['1900 to 1949',y=>y>=1900&&y<1950,'#b48cff'],['1950 to 1999',y=>y>=1950&&y<2000,'#7fd6ff'],['2000 onward',y=>y>=2000,'#5fd6b6']];
+
+const FACT={
+1:['Most of everything','Three quarters of all ordinary matter by mass is hydrogen, made before the first star. Squeeze it hard enough and it becomes a liquid metal: much of Jupiter’s interior is thought to be exactly that.'],
+2:['Found in the Sun first','In 1868 astronomers saw a yellow line in sunlight that no known element made. Helium was found on Earth 27 years later. Below 2.17 K it turns superfluid, flowing without friction and creeping up and over the walls of its container.'],
+3:['The missing lithium','The Big Bang should have made about three times more lithium-7 than astronomers find in the oldest stars. Nobody yet knows where it went: the cosmological lithium problem is still open.'],
+4:['The bridge to carbon','Stars burn beryllium; almost all of it was knocked off bigger atoms by cosmic rays. Yet its unstable cousin beryllium-8, which lives about 10⁻¹⁶ seconds, is the stepping stone every star uses to make carbon.'],
+6:['Carbon should barely exist','Making it needs three helium nuclei to meet almost at once. It only works because carbon-12 has an energy level at 7.65 MeV that makes the reaction resonate. Fred Hoyle predicted that level in 1953 from the fact that we exist, and experiment found it.'],
+8:['Blue and magnetic','By mass you are about 65% oxygen, and so is nearly half of Earth’s crust. Liquid oxygen is pale blue and paramagnetic: poured between the poles of a strong magnet, it hangs there.'],
+26:['The end of the line','Fusing past the iron peak costs energy instead of releasing it. When a massive star’s core fills with iron it has nothing left to burn, and a core of about 1.4 Suns collapses in under a second, rebounding as a supernova.'],
+31:['Melts in your hand','Gallium melts at 29.8 °C, so a spoon of it slumps in a cup of tea. Mendeleev predicted it in 1871 as eka-aluminium, down to its density, four years before it was found.'],
+43:['Proof that stars forge elements','The first element made artificially (1937) and the lightest with no stable isotope. In 1952 its lines turned up in red giant stars. Since it decays in a few million years, those stars had to be making it now.'],
+55:['The keeper of time','The second is defined by caesium: exactly 9,192,631,770 cycles of the radiation from a caesium-133 atom flipping between two states. The metal melts at 28.5 °C and explodes on contact with water.'],
+61:['A gap in the rare earths','Every neighbour has stable isotopes; promethium has none. By one estimate only about half a kilogram exists in Earth’s crust at any moment, born from the spontaneous fission of uranium.'],
+63:['Fingerprint of a kilonova','Astronomers measure europium in old stars to trace when neutron-star mergers enriched the galaxy. On Earth its red glow under ultraviolet light helps protect euro banknotes from forgery.'],
+76:['Densest of all','Osmium is the densest naturally occurring element, 22.59 g/cm³, twice as dense as lead. A cube 30 cm on a side would weigh about 610 kg.'],
+77:['The dinosaur layer','A thin clay layer rich in iridium marks the end of the dinosaurs worldwide. Iridium is rare in Earth’s crust but common in asteroids, and that layer led Luis and Walter Alvarez to the impact theory in 1980.'],
+79:['Gold is relativistic','Gold’s inner electrons move at a large fraction of light speed, which shrinks its outer 6s orbital so it absorbs blue light. Without relativity gold would look silver. One neutron-star merger, GW170817, probably made several Earth masses of it.'],
+80:['A liquid by relativity','The same effect binds mercury’s 6s electrons so tightly that its atoms barely bond to each other. That is why it melts at −38.8 °C while its neighbours gold and thallium are solid.'],
+83:['Almost forever','Long counted as the heaviest stable element, bismuth-209 was caught decaying in 2003, with a half-life of 2×10¹⁹ years: about a billion times the age of the universe.'],
+84:['Named for a country off the map','Marie and Pierre Curie found it in 1898 and named it for Poland, then divided between empires. A gram of polonium-210 releases enough energy to heat itself to about 500 °C.'],
+85:['The rarest natural element','By common estimate, less than a gram of astatine exists in the whole of Earth’s crust at any moment. Nobody has seen a visible piece: a lump would vaporise itself with the heat of its own radioactivity.'],
+87:['Twenty minutes to live','The last element found in nature (Marguerite Perey, 1939). Its longest-lived isotope halves every 22 minutes, so the entire crust holds only about 20 to 30 grams at any moment.'],
+92:['Nature’s own reactor','About 1.7 billion years ago, uranium ore at Oklo in Gabon went critical by itself, with groundwater as moderator, and ran as a natural nuclear reactor on and off for hundreds of thousands of years.'],
+94:['Heat for the stars','Plutonium-238, warm from its own decay, has powered the Voyager probes since 1977. Both are now in interstellar space, still running on it.'],
+98:['A neutron fountain','A single microgram of californium-252 emits about 2.3 million neutrons a second, enough to start up reactors and to scan rock for oil and gold.'],
+99:['Born in a hydrogen bomb','Einsteinium and fermium were found in fallout from Ivy Mike, the first hydrogen bomb, in 1952. For nanoseconds the blast flooded uranium with neutrons, a miniature r-process. The discovery stayed secret until 1955.'],
+112:['A metal that may melt in a warm room','Relativity reshapes copernicium’s electrons so much that calculations put its melting point near 10 °C, which would make it a liquid metal on a summer day. Only a handful of atoms have ever existed.'],
+113:['Three atoms in nine years','The first element discovered in Asia. Japan’s RIKEN team fired zinc at bismuth for nine years and saw three atoms of it.'],
+117:['A race against decay','Making it needed berkelium-249 from a reactor in Tennessee, which halves every 330 days. It was flown to Russia and bombarded with calcium-48 for 150 days.'],
+118:['The edge of the table','The heaviest element ever made: about five atoms detected, each gone in under a millisecond. Theory says relativity smears its electrons so much that its shells blur, and that this noble gas would be a solid, possibly a semiconductor. Beyond it, physicists hunt an island of stability.']
+};
+
+// electron configuration: Madelung order with the known exceptions
+const ORD=['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p','6s','4f','5d','6p','7s','5f','6d','7p'];
+const CAP={s:2,p:6,d:10,f:14};
+const EXC={24:{'4s':1,'3d':5},29:{'4s':1,'3d':10},41:{'5s':1,'4d':4},42:{'5s':1,'4d':5},44:{'5s':1,'4d':7},45:{'5s':1,'4d':8},46:{'5s':0,'4d':10},47:{'5s':1,'4d':10},57:{'4f':0,'5d':1},58:{'4f':1,'5d':1},64:{'4f':7,'5d':1},78:{'6s':1,'5d':9},79:{'6s':1,'5d':10},89:{'5f':0,'6d':1},90:{'5f':0,'6d':2},91:{'5f':2,'6d':1},92:{'5f':3,'6d':1},93:{'5f':4,'6d':1},96:{'5f':7,'6d':1},103:{'6d':0,'7p':1}};
+function conf(z){const o={};let r=z;for(const k of ORD){const n=Math.min(r,CAP[k[1]]);if(n>0)o[k]=n;r-=n;if(!r)break}
+  if(EXC[z])for(const k in EXC[z]){if(EXC[z][k])o[k]=EXC[z][k];else delete o[k]}return o}
+const NOBLE=[2,10,18,36,54,86];
+const LORD={s:0,p:1,d:2,f:3};
+function cfgStr(z){const o=conf(z);const core=NOBLE.filter(n=>n<z).pop();const c=core?conf(core):{};
+  const ks=Object.keys(o).filter(k=>o[k]!==c[k]).sort((a,b)=>a[0]-b[0]||LORD[a[1]]-LORD[b[1]]);
+  const sym=core?'['+EL[core-1].sym+'] ':'';return sym+ks.map(k=>k+'<sup>'+o[k]+'</sup>').join(' ')}
+function shells(z){const o=conf(z),s=[];for(const k in o){const n=+k[0];s[n-1]=(s[n-1]||0)+o[k]}return Array.from(s,v=>v||0)}
+
+function pos(z){const st=[1,3,11,19,37,55,87],en=[2,10,18,36,54,86,118];let p=0;while(z>en[p])p++;const i=z-st[p]+1;
+  if(p===0)return[1,z===1?1:18];
+  if(p<3)return[p+1,i<=2?i:i+10];
+  if(p<5)return[p+1,i];
+  if((z>=57&&z<=71)||(z>=89&&z<=103))return[p===5?9:10,z-(p===5?57:89)+3];
+  return[p+1,i<=2?i:i-14]}
+
+const tbl=document.getElementById('tbl');
+let lens='origin',hi=null,cur=1;
+function col(e){if(lens==='origin')return ORG[e.org[0]].c;if(lens==='cat')return CAT[e.cat][1];if(lens==='phase')return PH[e.ph][1];return YR.find(b=>b[1](e.yr))[2]}
+function grp(e){if(lens==='origin')return e.org[0];if(lens==='cat')return e.cat;if(lens==='phase')return e.ph;return String(YR.findIndex(b=>b[1](e.yr)))}
+function stripe(e){const n=e.org.length;return'linear-gradient(90deg,'+e.org.map((k,i)=>ORG[k].c+' '+(i*100/n)+'% '+((i+1)*100/n)+'%').join(',')+')'}
+
+function buildTable(){
+  let h='<div class="inset" id="inset"></div>';
+  for(const e of EL){const[r,c]=pos(e.z);
+    h+=`<button class="cell${e.org[0]==='H'?' made':''}${FACT[e.z]?' fact':''}" data-z="${e.z}" style="grid-row:${r};grid-column:${c}" aria-label="${e.z} ${e.name}"><span class="z">${e.z}</span><span class="s">${e.sym}</span><span class="nm">${e.name}</span><span class="st" style="background:${stripe(e)}"></span></button>`}
+  h+='<div class="ph" style="grid-row:6;grid-column:3">57–71</div><div class="ph" style="grid-row:7;grid-column:3">89–103</div>';
+  h+='<div class="gap" style="grid-row:8"></div><div class="flab" style="grid-row:9">Lanthanides</div><div class="flab" style="grid-row:10">Actinides</div>';
+  tbl.innerHTML=h}
+function paint(){tbl.classList.toggle('origin',lens==='origin');
+  for(const b of tbl.querySelectorAll('.cell')){const e=EL[b.dataset.z-1];b.style.setProperty('--k',col(e));
+    b.classList.toggle('dim',hi!==null&&grp(e)!==hi);b.classList.toggle('on',e.z===cur)}
+  legend()}
+function legend(){const L=document.getElementById('legend');let items;
+  if(lens==='origin')items=Object.keys(ORG).map(k=>[k,ORG[k].n,ORG[k].c]);
+  else if(lens==='cat')items=Object.keys(CAT).map(k=>[k,CAT[k][0],CAT[k][1]]);
+  else if(lens==='phase')items=Object.keys(PH).map(k=>[k,PH[k][0]+(k==='u'?' (never made in bulk)':''),PH[k][1]]);
+  else items=YR.map((b,i)=>[String(i),b[0],b[2]]);
+  L.innerHTML=items.map(([k,n,c])=>`<button data-g="${k}" aria-pressed="${hi===k}" style="--k:${c}"><span class="dot"></span>${n}<em>${EL.filter(e=>grp(e)===k).length}</em></button>`).join('');
+  document.getElementById('legendNote').textContent=lens==='origin'?'Coloured by main source; the thin strip under each cell shows every source in order. Dashed cells are made only by people. A dot marks a strange story; the walk pauses there.':lens==='phase'?'State at 20 °C and normal pressure. Only two elements are liquid: bromine and mercury.':'Tap a key to pick out its elements.'}
+
+const fmtT=v=>{if(!v)return'—';if(v.endsWith('s'))return'sublimes at '+v.slice(0,-1)+' °C';return v.replace('-','−')+' °C'};
+function select(z,fromPlay){z=Math.max(1,Math.min(118,z));cur=z;const e=EL[z-1];const F=FACT[z];
+  document.getElementById('zRange').value=z;
+  document.getElementById('nowLbl').innerHTML=`${z} ${e.sym} <em>${F&&fromPlay?'Pause: '+F[0]:e.name}</em>`;
+  document.getElementById('hud').classList.toggle('paused',!!(F&&fromPlay));
+  const k=col(e);
+  document.getElementById('inset').innerHTML=`<div class="big" style="--k:${k}"><b>${z}</b><i>${e.A}</i><span>${e.sym}</span><small>${e.mass}</small></div>
+   <div><h2>${e.name}</h2><div class="tags">${e.org.map(o=>`<span><span class="dot" style="--k:${ORG[o].c}"></span>${ORG[o].n}</span>`).join('')}</div>
+   <p>${F?`<span class="pause">Pause</span><b>${F[0]}.</b> ${F[1]}`:ORG[e.org[0]].t.split('. ')[0]+'.'}</p></div>`;
+  document.getElementById('dName').textContent=e.name+' ('+e.sym+')';
+  document.getElementById('kv').innerHTML=[[z,'Protons'],[e.A-z,'Neutrons'],[z,'Electrons'],[e.A,'Nucleons in '+e.sym+'-'+e.A]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  const sh=shells(z);
+  document.getElementById('shells').innerHTML=sh.map((n,i)=>`<span title="Shell ${i+1}">${'KLMNOPQ'[i]} ${n}</span>`).join('');
+  document.getElementById('cfg').innerHTML=cfgStr(z)+(z>=104?' (predicted)':'');
+  const est=z>=99?' (estimate)':'';
+  const rows=[['Family',CAT[e.cat][0]],['State at 20 °C',PH[e.ph][0]+(e.ph==='u'?', never made in visible amounts':'')],['Atomic mass',e.mass+' u'],
+   ['Density',e.den?e.den+(e.ph==='g'?' g/L':' g/cm³')+est:'unknown'],['Melts',e.mp?fmtT(e.mp)+est:(e.bp.endsWith('s')?'does not melt at normal pressure':'unknown')],['Boils',e.bp?fmtT(e.bp)+est:'unknown'],
+   ['Electronegativity',e.en?e.en+' (Pauling)':'—'],['Discovered',e.yr?String(e.yr):'antiquity'],
+   ['Half-life',e.hl?e.hl+' ('+e.sym+'-'+e.A+')':'stable']];
+  document.getElementById('dl').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  document.getElementById('forge').innerHTML=e.org.map((o,i)=>`<p><b><span class="dot" style="--k:${ORG[o].c}"></span>${i?'Also':'Mainly'}: ${ORG[o].n}.</b> ${ORG[o].t}</p>`).join('');
+  document.getElementById('factBox').innerHTML=F?`<div class="fcard"><h3>${F[0]}</h3><p>${F[1]}</p></div>`:'';
+  paint();build(e);
+  try{history.replaceState(null,'','#'+e.sym.toLowerCase())}catch(_){}}
+
+tbl.addEventListener('click',ev=>{const b=ev.target.closest('.cell');if(b){stop();select(+b.dataset.z)}});
+document.getElementById('lensBar').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;lens=b.dataset.lens;hi=null;
+  for(const x of document.querySelectorAll('#lensBar button'))x.setAttribute('aria-pressed',x===b);select(cur)});
+document.getElementById('legend').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;hi=hi===b.dataset.g?null:b.dataset.g;paint()});
+
+// the walk
+let playing=false,timer=null;const pb=document.getElementById('playBtn');
+function stop(){playing=false;clearTimeout(timer);pb.textContent='Play';pb.setAttribute('aria-pressed','false');document.getElementById('hud').classList.remove('paused')}
+function tick(){if(!playing)return;if(cur>=118){stop();return}select(cur+1,true);timer=setTimeout(tick,FACT[cur]?7500:1100)}
+pb.addEventListener('click',()=>{if(playing){stop();return}playing=true;pb.textContent='Pause';pb.setAttribute('aria-pressed','true');if(cur>=118)select(1,true);timer=setTimeout(tick,FACT[cur]?4000:600)});
+document.getElementById('prevBtn').addEventListener('click',()=>{stop();select(cur-1)});
+document.getElementById('nextBtn').addEventListener('click',()=>{stop();select(cur+1)});
+document.getElementById('zRange').addEventListener('input',ev=>{stop();select(+ev.target.value)});
+document.addEventListener('keydown',ev=>{if(ev.target.tagName==='INPUT')return;if(ev.key==='ArrowRight'){stop();select(cur+1)}else if(ev.key==='ArrowLeft'){stop();select(cur-1)}else if(ev.key===' '&&ev.target===document.body){ev.preventDefault();pb.click()}});
+document.getElementById('ticks').innerHTML=[1,6,26,50,79,92,118].map(z=>`<i data-z="${z}" style="left:${(z-1)/117*100}%">${EL[z-1].sym}</i>`).join('');
+document.getElementById('ticks').addEventListener('click',ev=>{const t=ev.target.closest('i');if(t){stop();select(+t.dataset.z)}});
+
+document.getElementById('rail').innerHTML=Object.keys(FACT).map(z=>`<button data-z="${z}"><b>${EL[z-1].sym}</b><span>${FACT[z][0]}</span></button>`).join('');
+document.getElementById('rail').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){stop();select(+b.dataset.z);document.getElementById('detailBand').scrollIntoView({behavior:'smooth'})}});
+document.getElementById('forges').innerHTML=Object.keys(ORG).map(k=>{const l=EL.filter(e=>e.org[0]===k);
+  return`<article style="--k:${ORG[k].c}"><h3>${ORG[k].n}</h3><div class="n">${l.length} element${l.length===1?'':'s'}</div><p>${ORG[k].t}</p><div class="syms">${l.map(e=>`<button data-z="${e.z}">${e.sym}</button>`).join('')}</div></article>`}).join('');
+document.getElementById('forges').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){stop();select(+b.dataset.z);document.getElementById('detailBand').scrollIntoView({behavior:'smooth'})}});
+
+// the atom
+const cv=document.getElementById('atomCv'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,M=null,visible=true;
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0)}
+const glow=document.createElement('canvas');glow.width=glow.height=32;{const g=glow.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(220,245,255,1)');gr.addColorStop(.25,'rgba(127,214,255,.8)');gr.addColorStop(1,'rgba(127,214,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32)}
+function build(e){let s=e.z*7919+13;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const types=Array.from({length:e.A},(_,i)=>i<e.z);for(let i=types.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[types[i],types[j]]=[types[j],types[i]]}
+  const sph=()=>{const r=Math.cbrt(rnd()),th=rnd()*6.2832,ph=Math.acos(2*rnd()-1);return[r*Math.sin(ph)*Math.cos(th),r*Math.sin(ph)*Math.sin(th),r*Math.cos(ph)]};
+  const nuc=types.map(p=>{const t=sph(),a=sph();return{p,t,a:[a[0]*7,a[1]*7,a[2]*7]}});
+  const sh=shells(e.z);const orb=sh.map(()=>({a:rnd()*3.1416,b:rnd()*3.1416,ph:rnd()*6.2832}));
+  const fog=[];const tot=sh.reduce((x,y)=>x+y,0);
+  for(let i=0;i<700;i++){let u=rnd()*tot,k=0;while(u>sh[k]){u-=sh[k];k++}const d=sph(),l=Math.hypot(...d)||1,g=(rnd()+rnd()+rnd()-1.5)*0.18;fog.push([k,d[0]/l,d[1]/l,d[2]/l,1+g])}
+  M={e,nuc,sh,orb,fog,born:performance.now()};if(still)frame(performance.now()+5000)}
+function rot(p,Y,P){const x=p[0]*Math.cos(Y)+p[2]*Math.sin(Y),z=-p[0]*Math.sin(Y)+p[2]*Math.cos(Y);return[x,p[1]*Math.cos(P)-z*Math.sin(P),p[1]*Math.sin(P)+z*Math.cos(P)]}
+function tilt(v,o){let[x,y,z]=v;const ca=Math.cos(o.a),sa=Math.sin(o.a);[y,z]=[y*ca-z*sa,y*sa+z*ca];const cb=Math.cos(o.b),sb=Math.sin(o.b);[x,z]=[x*cb+z*sb,-x*sb+z*cb];return[x,y,z]}
+function frame(now){if(!M||!W)return;const{e,nuc,sh,orb,fog}=M;const t=still?0:now/1000,Y=t*0.18,P=0.38;
+  const m=Math.min(W,H),ox=W/2,oy=H/2,k=m*0.017,Rn=k*Math.cbrt(e.A),inner=Rn+m*0.07,outer=m*0.46,S=sh.length;
+  const R=i=>S===1?(inner+outer)/2:inner+(outer-inner)*i/(S-1);
+  cx.clearRect(0,0,W,H);
+  for(const f of fog){const r=R(f[0])*f[4],q=rot([f[1]*r,f[2]*r,f[3]*r],Y*0.5,P);cx.fillStyle=f[0]%2?'rgba(180,140,255,.22)':'rgba(127,214,255,.22)';cx.fillRect(ox+q[0]-.8,oy+q[1]-.8,1.6,1.6)}
+  const front=[];
+  sh.forEach((n,i)=>{const r=R(i),o=orb[i];cx.beginPath();for(let a=0;a<=64;a++){const q=rot(tilt([Math.cos(a/64*6.2832)*r,Math.sin(a/64*6.2832)*r,0],o),Y,P);a?cx.lineTo(ox+q[0],oy+q[1]):cx.moveTo(ox+q[0],oy+q[1])}
+    cx.strokeStyle='rgba(236,232,223,.13)';cx.lineWidth=1;cx.stroke();
+    const w=1.1/Math.pow(i+1,1.5);for(let j=0;j<n;j++){const a=o.ph+j/n*6.2832+t*w,q=rot(tilt([Math.cos(a)*r,Math.sin(a)*r,0],o),Y,P);if(q[2]>0)front.push(q);else cx.drawImage(glow,ox+q[0]-9,oy+q[1]-9,18,18)}});
+  const age=Math.min(1,(now-M.born)/1100),ea=still?1:1-Math.pow(1-age,3),rn=k*1.15;
+  const pts=nuc.map(n=>{const v=[n.a[0]+(n.t[0]-n.a[0])*ea,n.a[1]+(n.t[1]-n.a[1])*ea,n.a[2]+(n.t[2]-n.a[2])*ea];const q=rot([v[0]*Rn,v[1]*Rn,v[2]*Rn],Y*1.6,P);return[q,n.p]}).sort((a,b)=>a[0][2]-b[0][2]);
+  for(const[q,p]of pts){const d=Math.max(0,Math.min(1,(q[2]/Math.max(Rn,1)+1)/2));cx.globalAlpha=.55+.45*d;
+    cx.beginPath();cx.arc(ox+q[0],oy+q[1],rn,0,6.2832);cx.fillStyle=p?'#ff6f8a':'#c9c5d3';cx.fill();
+    cx.beginPath();cx.arc(ox+q[0]-rn*.3,oy+q[1]-rn*.3,rn*.38,0,6.2832);cx.fillStyle=p?'#ffc0cc':'#f4f1ea';cx.globalAlpha*=.55;cx.fill()}
+  cx.globalAlpha=1;
+  for(const q of front)cx.drawImage(glow,ox+q[0]-11,oy+q[1]-11,22,22)}
+function loop(now){if(visible&&!document.hidden)frame(now);requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{size();frame(performance.now()+(still?5000:0))});ro.observe(cv);
+const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting});io.observe(cv);
+if(!still)requestAnimationFrame(loop);
+
+buildTable();
+const fromHash=()=>{const h=location.hash.slice(1).toLowerCase();const e=EL.find(x=>x.sym.toLowerCase()===h);return e?e.z:0};
+window.addEventListener('hashchange',()=>{const z=fromHash();if(z&&z!==cur){stop();select(z)}});
+select(fromHash()||1);
+}
+</script>
+</body>
+</html>
