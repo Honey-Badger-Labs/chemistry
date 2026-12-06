@@ -10,3 +10,7 @@ An interactive periodic table of all 118 elements, from hydrogen to oganesson.
 A single static `index.html` with no build step. Link to an element with its symbol, e.g. `#au`.
 
 Origins simplified from Jennifer Johnson's nucleosynthesis periodic table (Science, 2019). Values from einsteinium onward are estimates.
+
+## Licence
+
+The code is free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE); commercial use needs a licence from the copyright holder (open an issue to ask). Everything else (text, data, documentation, images and the name) is all rights reserved. [LICENSE-CONTENT.md](LICENSE-CONTENT.md) says exactly which files are which.
